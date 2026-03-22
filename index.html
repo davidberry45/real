@@ -11,142 +11,86 @@
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
 <script src="https://cdn.auth0.com/js/auth0-spa-js/2.0/auth0-spa-js.production.js"></script>
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
-  --bg:#060a0f;
-  --bg2:#0c1218;
-  --bg3:#101820;
-  --surface:#141f2a;
-  --surface2:#1a2836;
-  --border:rgba(255,255,255,0.07);
-  --border2:rgba(255,255,255,0.12);
-  --green:#22c55e;
-  --green-dim:#166534;
-  --gold:#f59e0b;
-  --gold-dim:#92400e;
-  --blue:#3b82f6;
-  --red:#ef4444;
-  --text:#f1f5f9;
-  --text2:#94a3b8;
-  --text3:#475569;
-  --accent:#00d4ff;
-  --accent2:#0ea5e9;
+  --bg:#060a0f; --bg2:#0c1218; --surface:#141f2a; --surface2:#1a2836;
+  --border:rgba(255,255,255,0.07); --border2:rgba(255,255,255,0.12);
+  --green:#22c55e; --blue:#3b82f6; --red:#ef4444;
+  --text:#f1f5f9; --text2:#94a3b8; --text3:#475569; --accent:#00d4ff;
 }
-html{scroll-behavior:smooth}
-body{
-  background:var(--bg);
-  color:var(--text);
-  font-family:'Outfit',sans-serif;
-  font-size:16px;
-  line-height:1.6;
-  overflow-x:hidden;
-}
+body{ background:var(--bg); color:var(--text); font-family:'Outfit',sans-serif; overflow-x:hidden; }
 
 /* ── NAV ── */
 nav{
-  position:fixed;top:0;left:0;right:0;z-index:100;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:0 2.5rem;height:68px;
-  background:rgba(6,10,15,0.85);
-  backdrop-filter:blur(20px);
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 2.5rem; height:68px;
+  background:rgba(6,10,15,0.85); backdrop-filter:blur(20px);
   border-bottom:1px solid var(--border);
 }
-.nav-logo{display:flex;align-items:center;gap:0.75rem;text-decoration:none;}
+.nav-logo{display:flex; align-items:center; gap:0.75rem; text-decoration:none;}
 .nav-logo-icon{
-  width:36px;height:36px;
-  background:linear-gradient(135deg,var(--accent),var(--blue));
-  border-radius:8px;
-  display:flex;align-items:center;justify-content:center;
-  font-size:1.1rem;
+  width:36px; height:36px; background:linear-gradient(135deg,var(--accent),var(--blue));
+  border-radius:8px; display:flex; align-items:center; justify-content:center;
   box-shadow:0 0 20px rgba(0,212,255,0.3);
 }
-.nav-logo-text{font-size:1.1rem;font-weight:800;color:var(--text);letter-spacing:-0.02em;}
+.nav-logo-text{font-size:1.1rem; font-weight:800; color:var(--text); letter-spacing:-0.02em;}
 .nav-logo-text span{color:var(--accent);}
-.nav-links{display:flex;gap:0.25rem;align-items:center;list-style:none;}
+.nav-links{display:flex; gap:0.5rem; align-items:center; list-style:none;}
 .nav-links a{
-  color:var(--text2);text-decoration:none;
-  font-size:0.875rem;font-weight:500;
-  padding:0.5rem 0.9rem;border-radius:8px;
-  transition:all 0.2s;
+  color:var(--text2); text-decoration:none; font-size:0.875rem; font-weight:500;
+  padding:0.5rem 0.9rem; border-radius:8px; transition:0.2s;
 }
-.nav-links a:hover{color:var(--text);background:var(--surface);}
-.nav-cta{
-  background:var(--accent);color:#000!important;
-  font-weight:700!important;
-  box-shadow:0 0 20px rgba(0,212,255,0.25);
+.nav-links a:hover{color:var(--text); background:var(--surface);}
+
+/* THE SECRET ADMIN BUTTON STYLE */
+#admin-link {
+    display: none; /* Hidden unless it's you */
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--red) !important;
+    border: 1px solid var(--red);
 }
 
-/* Admin Button Style */
-#admin-nav-item { display: none; }
-.admin-btn {
-    background: rgba(239, 68, 68, 0.1) !important;
-    color: var(--red) !important;
-    border: 1px solid rgba(239, 68, 68, 0.2) !important;
-    font-weight: 700 !important;
+/* Auth Buttons */
+#login-btn, #user-profile-btn {
+    background: var(--surface2); color: var(--text); border: 1px solid var(--border2);
+    padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; font-weight: 600;
 }
 
 /* HERO */
 #hero{
-  min-height:100vh;
-  display:flex;flex-direction:column;
-  align-items:center;justify-content:center;
-  text-align:center;
-  padding:8rem 2rem 4rem;
-  position:relative;
+  min-height:100vh; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; text-align:center; padding:2rem;
 }
-h1{font-size:clamp(3rem,8vw,6.5rem);font-weight:900;line-height:1.0;margin-bottom:1rem;}
-h1 .accent{background:linear-gradient(135deg,var(--accent),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+h1{ font-size:clamp(3rem,8vw,6.5rem); font-weight:900; line-height:1.0; margin-bottom:1rem;}
+h1 .accent{ background:linear-gradient(135deg,var(--accent),var(--blue)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.hero-sub{ font-size:1.15rem; color:var(--text2); max-width:520px; margin-bottom:2.5rem; }
 
-.btn{
-  display:inline-flex;align-items:center;gap:0.5rem;
-  padding:0.875rem 1.75rem;
-  font-family:'Outfit',sans-serif;
-  font-size:0.925rem;font-weight:600;
-  border:none;border-radius:10px;
-  cursor:pointer;text-decoration:none;
-  transition:all 0.2s;
-}
-.btn-primary{background:var(--accent);color:#000;}
-
-@media(max-width:768px){
-  nav{padding:0 1.25rem;}
-  .nav-links{display:none;}
-}
+@media(max-width:768px){ nav{padding:0 1.25rem;} .nav-links{display:none;} }
 </style>
 </head>
 <body>
 
 <nav>
-  <a href="#hero" class="nav-logo">
+  <a href="#" class="nav-logo">
     <div class="nav-logo-icon">⛏</div>
     <span class="nav-logo-text">Poclus<span>SMP</span></span>
   </a>
-  
   <ul class="nav-links">
-    <li id="admin-nav-item">
-        <a href="https://accounts.google.com/ServiceLogin" target="_blank" class="admin-btn">🔒 Admin Panel</a>
-    </li>
-
-    <li><a href="#status">Status</a></li>
-    <li><a href="#features">Features</a></li>
-    <li><a href="#staff">Staff</a></li>
-    <li><a href="#shop">Shop</a></li>
+    <li><a href="https://accounts.google.com/ServiceLogin" id="admin-link">Secret Admin</a></li>
     
-    <li id="nav-auth-item">
-      <button id="nav-login-btn" onclick="authLogin()" style="background:var(--surface2);color:var(--text);border:1px solid var(--border2);padding:0.5rem 1rem;border-radius:8px;font-family:'Outfit',sans-serif;font-size:0.875rem;font-weight:600;cursor:pointer;">Login</button>
-      
-      <div id="nav-user-btn" style="display:none;position:relative;">
-        <button onclick="toggleUserMenu()" style="display:flex;align-items:center;gap:0.5rem;background:var(--surface2);border:1px solid var(--border2);color:var(--text);padding:0.4rem 0.75rem;border-radius:8px;cursor:pointer;">
-          <span id="nav-username">Player</span>
-          <span style="font-size:0.7rem;color:var(--text3);">▼</span>
-        </button>
-        <div id="user-dropdown" style="display:none;position:absolute;top:calc(100% + 8px);right:0;width:220px;background:var(--bg2);border:1px solid var(--border2);border-radius:12px;z-index:300;padding:0.5rem;">
-            <p id="dd-email" style="font-size:0.75rem; color:var(--text3); padding:0.5rem;">email@gmail.com</p>
-            <hr style="border:0; border-top:1px solid var(--border); margin:0.5rem 0;">
-            <button onclick="authLogout()" style="width:100%; text-align:left; background:none; border:none; color:var(--red); padding:0.5rem; cursor:pointer; font-weight:600;">Logout</button>
-        </div>
+    <li><a href="#">Status</a></li>
+    <li><a href="#">Shop</a></li>
+    <li><a href="#">Staff</a></li>
+    
+    <li id="auth-section">
+      <button id="login-btn" onclick="login()">Login</button>
+      <div id="user-profile-btn" style="display:none;" onclick="logout()">
+        <span id="username-display">Player</span> (Logout)
       </div>
     </li>
   </ul>
@@ -154,75 +98,44 @@ h1 .accent{background:linear-gradient(135deg,var(--accent),var(--blue));-webkit-
 
 <section id="hero">
   <h1>Welcome to<br><span class="accent">Poclus SMP</span></h1>
-  <p style="color:var(--text2); margin-bottom:2rem;">The ultimate Minecraft survival experience.</p>
-  <a href="#shop" class="btn btn-primary">Visit Shop</a>
+  <p class="hero-sub">A fair, community-driven Minecraft survival server.</p>
 </section>
 
 <script>
-/** * CONFIGURATION 
- * Replace these with your actual Auth0 details 
- **/
-const auth0Config = {
-    domain: "YOUR_AUTH0_DOMAIN", 
-    clientId: "YOUR_CLIENT_ID"
-};
+let auth0 = null;
 
-let auth0Client = null;
-
-const initializeAuth0 = async () => {
-    auth0Client = await createAuth0Client({
-        domain: auth0Config.domain,
-        client_id: auth0Config.clientId
+const initAuth0 = async () => {
+    auth0 = await createAuth0Client({
+        domain: "dev-os444ml4cjthzbp2.eu.auth0.com",
+        client_id: "8qVlcsKjKvHClIB0D56rxK6CsAwwNLqQ"
     });
 
-    // Handle the redirect back from Auth0
-    const query = window.location.search;
-    if (query.includes("code=") && query.includes("state=")) {
-        await auth0Client.handleRedirectCallback();
+    // Handle return from Auth0 login
+    if (window.location.search.includes("code=")) {
+        await auth0.handleRedirectCallback();
         window.history.replaceState({}, document.title, window.location.pathname);
     }
 
-    const isAuthenticated = await auth0Client.isAuthenticated();
-
+    const isAuthenticated = await auth0.isAuthenticated();
     if (isAuthenticated) {
-        const user = await auth0Client.getUser();
+        const user = await auth0.getUser();
         
-        // Update UI for logged-in user
-        document.getElementById("nav-login-btn").style.display = "none";
-        document.getElementById("nav-user-btn").style.display = "block";
-        document.getElementById("nav-username").innerText = user.nickname || "User";
-        document.getElementById("dd-email").innerText = user.email;
+        // UI Updates
+        document.getElementById("login-btn").style.display = "none";
+        document.getElementById("user-profile-btn").style.display = "block";
+        document.getElementById("username-display").innerText = user.nickname;
 
-        // SECRET ADMIN CHECK
+        // THE SECRET: Show admin button ONLY for your Gmail
         if (user.email === "david.e.berry@gmail.com") {
-            document.getElementById("admin-nav-item").style.display = "block";
+            document.getElementById("admin-link").style.display = "block";
         }
     }
 };
 
-const authLogin = async () => {
-    await auth0Client.loginWithRedirect({
-        authorizationParams: {
-            redirect_uri: window.location.origin
-        }
-    });
-};
+const login = async () => { await auth0.loginWithRedirect({ authorizationParams: { redirect_uri: window.location.origin } }); };
+const logout = () => { auth0.logout({ logoutParams: { returnTo: window.location.origin } }); };
 
-const authLogout = () => {
-    auth0Client.logout({
-        logoutParams: {
-            returnTo: window.location.origin
-        }
-    });
-};
-
-function toggleUserMenu() {
-    const dd = document.getElementById("user-dropdown");
-    dd.style.display = dd.style.display === "none" ? "block" : "none";
-}
-
-// Start the app
-window.onload = initializeAuth0;
+window.onload = initAuth0;
 </script>
 
 </body>
